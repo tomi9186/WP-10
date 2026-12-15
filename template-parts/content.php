@@ -1,3 +1,4 @@
+
 <?php
 /*
 ==========================================================================
@@ -185,74 +186,158 @@ Dokumentacija: https://developer.wordpress.org/themes/basics/template-tags/
 ?>
 
 <!-- Ovdje pišemo izgled članka -->
+
 <div class="bg-light">
 	<div class="container py-5">
+
 		<div class="row g-4 g-lg-5">
+
+			<!-- GLAVNI SADRŽAJ -->
 			<div class="col-lg-8">
-				<div class="card border-0 shadow-sm p-4 rounded-4 bg-white mb-4 d-block">
-					<p class="breadcrumb">
-						<a href="#" class="breadcrumb-item">Naslovnica</a>
-						<a href="#" class="breadcrumb-item">Blog</a>
-						<a href="#" class="breadcrumb-item">Web Dizajn</a>
+
+				<article id="post-<?php the_ID(); ?>" <?php post_class( 'card border-0 shadow-sm p-4 rounded-4 bg-white mb-4' ); ?>>
+
+					<!-- KATEGORIJA -->
+					<?php
+					$categories = get_the_category();
+
+					if ( ! empty( $categories ) ) :
+					?>
+						<a href="<?php echo esc_url( get_category_link( $categories[0]->term_id ) ); ?>"
+						   class="badge bg-success-subtle text-success mb-2 text-decoration-none">
+							<?php echo esc_html( $categories[0]->name ); ?>
+						</a>
+					<?php endif; ?>
+
+					<!-- NASLOV -->
+					<?php the_title( '<h1 class="fw-bold display-5 mt-2 mb-3">', '</h1>' ); ?>
+
+					<!-- DATUM I AUTOR -->
+					<p class="text-muted small mb-3">
+						<?php echo esc_html( get_the_date( 'd.m.Y.' ) ); ?>
+						-
+						<?php the_author_posts_link(); ?>
 					</p>
-					<span class="badge bg-success-subtle text-success">Tehnologija</span>
-					<h1 class="fw-bold display-5 mt-2 mb-3"><?php the_title(); ?></h1>
-					<div class="d-flex align-items-center article-info"> 
-						<p class="text-muted small mb-2">
-							<?php echo esc_html( get_the_date() ); ?> - <?php the_author(); ?>
-						</p>
-					</div>
-					<div class="ratio ratio-16x9">
-						<?php if ( has_post_thumbnail() ) : ?>							
-								<?php the_post_thumbnail( 'medium', array( 'class' => 'card-img-top rounded-top-4' ) ); ?>
-						<?php endif; ?>
-					</div>
-					<div class="post-content h-relaxed py-3">
+
+					<!-- ISTAKNUTA SLIKA -->
+					<?php if ( has_post_thumbnail() ) : ?>
+						<?php the_post_thumbnail( 'large', array( 'class' => 'img-fluid rounded-3 w-100 mb-4' ) ); ?>
+					<?php endif; ?>
+
+					<!-- SADRŽAJ ČLANKA -->
+					<div class="post-content h-relaxed">
 						<?php the_content(); ?>
 					</div>
-					<p>
-						<?php the_tags( 'Oznake: ', ', ' ); ?>
-						<a href="#" class="badge bg-light text-dark">WordPress</a>
-						<a href="#" class="badge bg-light text-dark">Bootstrap 5</a>
-						<a href="#" class="badge bg-light text-dark">PHP</a>
-						<a href="#" class="badge bg-light text-dark">Web Dizajn</a>
-					</p>
-					<div class="card border-0 shadow-sm">
-						<img src="https://placehold.co/44x44" alt="" />
-						<div>
-							<h5>Ana Horvat</h5>
-							<p>Predavačica i web developerica</p>
-							<p>Predavačica i web developerica na projektu. Studentski potreba za učenje web razvoja i WordPress programiranja.</p>
+
+					<!-- OZNAKE (TAGOVI) -->
+					<div class="mt-4">
+						<?php the_tags( 'Oznake: ', ' ', '' ); ?>
+					</div>
+
+					<!-- O AUTORU -->
+					<div class="card border-0 bg-light p-3 mt-4">
+
+						<div class="d-flex align-items-center gap-3">
+
+							<?php echo get_avatar( get_the_author_meta( 'ID' ), 64, '', '', array( 'class' => 'rounded-circle' ) ); ?>
+
+							<div>
+								<h5 class="mb-1"><?php the_author(); ?></h5>
+
+								<p class="mb-0 small text-muted">
+									<?php echo esc_html( get_the_author_meta( 'description' ) ); ?>
+								</p>
+							</div>
+
 						</div>
+
 					</div>
-					<div class="d-flex justify-content-between">
-						<a href="#">Prethodni članak</a>
-						<a href="#">Sljedeći članak</a>
+
+					<!-- PRETHODNI I SLJEDEĆI ČLANAK -->
+					<div class="d-flex justify-content-between gap-3 mt-4">
+
+						<div>
+							<?php previous_post_link( '%link', '&larr; Prethodni članak' ); ?>
+						</div>
+
+						<div>
+							<?php next_post_link( '%link', 'Sljedeći članak &rarr;' ); ?>
+						</div>
+
 					</div>
-				</div>
+
+				</article>
+
 			</div>
+
+
+			<!-- BOČNA TRAKA (SIDEBAR) -->
 			<div class="col-lg-4">
+
+				<!-- O BLOGU -->
 				<div class="card border-0 shadow-sm p-4 rounded-4 bg-white mb-4">
+
 					<h4>O blogu</h4>
-					<p>Studentski portal za učenje web razvoja i WordPress programiranja.</p>
+
+					<p class="mb-0">
+						Studentski portal za učenje web razvoja i WordPress programiranja.
+					</p>
+
 				</div>
+
+
+				<!-- NOVE OBJAVE -->
 				<div class="card border-0 shadow-sm p-4 rounded-4 bg-white mb-4">
+
 					<h4>Nove objave</h4>
+
 					<ul class="list-group list-group-flush">
-						<li><a href="#">Uvod u WordPress</a></li>
-						<li><a href="#">CSS varijable u Bootstrapu 5.3</a></li>
-						<li><a href="#">Kako kreirati custom post type</a></li>
+
+						<?php
+						$recent_posts = wp_get_recent_posts( array(
+							'numberposts' => 3,
+							'post_status' => 'publish',
+							'post__not_in' => array( get_the_ID() ),
+						) );
+
+						foreach ( $recent_posts as $post_item ) :
+						?>
+
+							<li class="list-group-item px-0">
+								<a href="<?php echo esc_url( get_permalink( $post_item['ID'] ) ); ?>">
+									<?php echo esc_html( $post_item['post_title'] ); ?>
+								</a>
+							</li>
+
+						<?php endforeach; ?>
+
 					</ul>
+
 				</div>
+
+
+				<!-- KATEGORIJE -->
 				<div class="card border-0 shadow-sm p-4 rounded-4 bg-white mb-4">
+
 					<h4>Kategorije</h4>
+
 					<ul class="list-group list-group-flush">
-						<li><a href="#">Web Dizajn <span class="badge bg-light text-white">4</span></a></li>
-						<li><a href="#">WordPress <span class="badge bg-light text-white">3</span></a></li>
-						<li><a href="#">Bootstrap <span class="badge bg-light text-white">12</span></a></li>
+
+						<?php
+						wp_list_categories( array(
+							'title_li' => '',
+							'hide_empty' => true,
+							'show_count' => true,
+						) );
+						?>
+
 					</ul>
+
 				</div>
+
 			</div>
+
 		</div>
+
 	</div>
 </div>
