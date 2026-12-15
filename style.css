@@ -1,0 +1,500 @@
+﻿/*!
+Theme Name: WP-10
+Theme URI: https://izm.hr
+Author: Tomislav Šuk 
+Author URI: https://efortis.hr
+Description: WordPress tema za potrebe edukacije iz programa WordPress Developera
+Version: 1.0.0
+Tested up to: 5.4
+Requires PHP: 5.6
+License: GNU General Public License v2 or later
+License URI: LICENSE
+Text Domain: izm
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+body {
+    font-family: "Roboto", sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: "Raleway", sans-serif;
+}
+
+
+/* ==========================================================================
+   ZAJEDNIČKE VARIJABLE — header i footer koriste iste boje i mjere
+   ========================================================================== */
+:root {
+    --izm-primary: #4CAF4F;
+    --izm-primary-dark: #3d8f40;
+    --izm-primary-soft: rgba(76, 175, 79, 0.12);
+    --izm-dark: #263238;
+    --izm-dark-2: #1d272b;
+    --izm-text: #4D4D4D;
+    --izm-light: #F5F7FA;
+    --izm-radius: 10px;
+    --izm-transition: .25s cubic-bezier(.4, 0, .2, 1);
+    --izm-header-height: 76px;
+}
+
+body {
+    color: var(--izm-text);
+}
+
+/* ==========================================================================
+   HEADER
+   ========================================================================== */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    background-color: rgba(255, 255, 255, 0.85);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid rgba(38, 50, 56, 0.06);
+    transition: box-shadow var(--izm-transition), background-color var(--izm-transition);
+}
+
+/* Odmak kad je prijavljen korisnik (WP admin traka) */
+.admin-bar .site-header { top: 32px; }
+@media (max-width: 782px) {
+    .admin-bar .site-header { top: 46px; }
+}
+@media (max-width: 600px) {
+    .admin-bar .site-header { top: 0; }
+}
+
+/* Klasu .is-scrolled dodaje js/header.js nakon malo skrolanja */
+.site-header.is-scrolled {
+    background-color: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 8px 30px rgba(38, 50, 56, 0.08);
+}
+
+.site-header .navbar {
+    min-height: var(--izm-header-height);
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+/* Logo / naziv */
+.site-brand {
+    display: flex;
+    align-items: center;
+}
+
+.custom-logo-link {
+    display: inline-flex;
+    align-items: center;
+}
+
+.custom-logo-link img {
+    width: auto;
+    max-width: 180px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.site-brand__text {
+    font-family: "Raleway", sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--izm-dark);
+    text-decoration: none;
+    transition: color var(--izm-transition);
+}
+
+.site-brand__text:hover {
+    color: var(--izm-primary);
+}
+
+/* Izbornik */
+.site-nav {
+    gap: 4px;
+    align-items: center;
+}
+
+.site-nav .menu-item > a {
+    position: relative;
+    display: block;
+    padding: 10px 16px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--izm-dark);
+    text-decoration: none;
+    border-radius: 8px;
+    transition: color var(--izm-transition), background-color var(--izm-transition);
+}
+
+/* Zelena crtica ispod poveznice */
+.site-nav .menu-item > a::after {
+    content: "";
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 4px;
+    height: 2px;
+    border-radius: 2px;
+    background-color: var(--izm-primary);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform var(--izm-transition);
+}
+
+.site-nav .menu-item > a:hover,
+.site-nav .menu-item > a:focus-visible {
+    color: var(--izm-primary);
+}
+
+.site-nav .menu-item > a:hover::after,
+.site-nav .menu-item > a:focus-visible::after,
+.site-nav .current-menu-item > a::after,
+.site-nav .current_page_item > a::after {
+    transform: scaleX(1);
+}
+
+.site-nav .current-menu-item > a,
+.site-nav .current_page_item > a {
+    color: var(--izm-primary);
+    font-weight: 600;
+}
+
+/* Hamburger gumb — tri crtice koje se pretvore u X */
+.site-toggler {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--izm-radius);
+    background-color: var(--izm-primary-soft);
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: background-color var(--izm-transition);
+}
+
+.site-toggler:focus {
+    box-shadow: 0 0 0 3px rgba(76, 175, 79, 0.3);
+}
+
+.site-toggler__bar {
+    display: block;
+    width: 20px;
+    height: 2px;
+    border-radius: 2px;
+    background-color: var(--izm-dark);
+    transition: transform var(--izm-transition), opacity var(--izm-transition);
+}
+
+.site-toggler[aria-expanded="true"] .site-toggler__bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+.site-toggler[aria-expanded="true"] .site-toggler__bar:nth-child(2) {
+    opacity: 0;
+}
+.site-toggler[aria-expanded="true"] .site-toggler__bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Mobilni prikaz izbornika */
+@media (max-width: 991.98px) {
+    .site-header .navbar-collapse {
+        margin-top: 12px;
+    }
+
+    .site-nav {
+        align-items: stretch;
+        gap: 2px;
+        padding: 12px 0 8px;
+        border-top: 1px solid rgba(38, 50, 56, 0.08);
+    }
+
+    .site-nav .menu-item > a {
+        padding: 12px 16px;
+    }
+
+    .site-nav .menu-item > a::after {
+        display: none;
+    }
+
+    .site-nav .menu-item > a:hover,
+    .site-nav .current-menu-item > a,
+    .site-nav .current_page_item > a {
+        background-color: var(--izm-primary-soft);
+    }
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.site-footer {
+    position: relative;
+    background-color: var(--izm-dark);
+    background-image:
+        radial-gradient(circle at 100% 0%, rgba(76, 175, 79, 0.12), transparent 45%),
+        linear-gradient(180deg, var(--izm-dark) 0%, var(--izm-dark-2) 100%);
+    padding: 80px 0 64px;
+    font-size: 14px;
+    color: rgba(245, 247, 250, 0.75);
+}
+
+/* Tanka zelena linija na vrhu — veza s naglaskom u headeru */
+.site-footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--izm-primary), rgba(76, 175, 79, 0));
+}
+
+.site-footer h4 {
+    position: relative;
+    color: #FFF;
+    font-size: 18px;
+    line-height: 28px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+}
+
+.site-footer h4::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 28px;
+    height: 2px;
+    border-radius: 2px;
+    background-color: var(--izm-primary);
+}
+
+.site-footer p {
+    color: rgba(245, 247, 250, 0.75);
+    margin-bottom: 6px;
+}
+
+.site-footer a {
+    color: var(--izm-light);
+    text-decoration: none;
+}
+
+.site-footer__logo {
+    transition: opacity var(--izm-transition);
+}
+
+.site-footer__logo:hover {
+    opacity: 0.85;
+}
+
+/* Izbornici u footeru */
+.site-footer ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+.site-footer ul li {
+    margin-bottom: 12px;
+}
+
+.site-footer ul ul {
+    margin-top: 12px;
+    padding-left: 14px;
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.site-footer ul li a {
+    display: inline-block;
+    line-height: 20px;
+    color: rgba(245, 247, 250, 0.75);
+    transition: color var(--izm-transition), transform var(--izm-transition);
+}
+
+.site-footer ul li a:hover,
+.site-footer ul li a:focus-visible,
+.site-footer ul .current-menu-item > a {
+    color: var(--izm-primary);
+    transform: translateX(4px);
+}
+
+/* Društvene mreže */
+.site-footer .icons {
+    display: flex;
+    gap: 12px;
+}
+
+.site-footer .icons a {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: background-color var(--izm-transition), border-color var(--izm-transition), transform var(--izm-transition);
+}
+
+.site-footer .icons a:hover,
+.site-footer .icons a:focus-visible {
+    background-color: var(--izm-primary);
+    border-color: var(--izm-primary);
+    transform: translateY(-3px);
+}
+
+/* Newsletter */
+.footer-newsletter {
+    position: relative;
+}
+
+.footer-newsletter input {
+    width: 100%;
+    height: 48px;
+    padding: 0 56px 0 18px;
+    color: #FFF;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--izm-radius);
+    outline: none;
+    transition: border-color var(--izm-transition), background-color var(--izm-transition), box-shadow var(--izm-transition);
+}
+
+.footer-newsletter input::placeholder {
+    color: rgba(245, 247, 250, 0.55);
+}
+
+.footer-newsletter input:focus {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: var(--izm-primary);
+    box-shadow: 0 0 0 3px rgba(76, 175, 79, 0.25);
+}
+
+.footer-newsletter button {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--izm-primary);
+    transition: background-color var(--izm-transition), transform var(--izm-transition);
+}
+
+.footer-newsletter button:hover,
+.footer-newsletter button:focus-visible {
+    background-color: var(--izm-primary-dark);
+    transform: scale(1.05);
+}
+
+@media (max-width: 991.98px) {
+    .site-footer {
+        padding: 64px 0 48px;
+    }
+}
+
+/* Poštuj korisnike koji ne žele animacije */
+@media (prefers-reduced-motion: reduce) {
+    .site-header *,
+    .site-footer * {
+        transition: none !important;
+    }
+}
+
+
+.breadcrumb a {
+    color: #999999;
+    text-decoration: none;
+}
+
+.breadcrumb-item+.breadcrumb-item::before {
+    content: ">";
+    color: #999;
+}
+
+.article-info img {
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+.article-info a {
+    text-decoration: none;
+    color: #999;
+}
+
+.article-info {
+    color: #999;
+}
+
+.article-info p + p::before {
+    margin: 0 10px;
+    content: "⚬";
+}
+
+.img-fluid img {
+    width: 100%;
+}
+
+.post-content .has-background {
+    padding: 16px;
+}
+
+a.wp-block-button__link {
+    display: inline-block;
+    margin-bottom: 16px;
+}
+
+.post-content blockquote.wp-block-quote {
+    background: #f6f6f6;
+    padding: 20px 20px 20px 60px;
+    background-image: url(https://static.thenounproject.com/png/blockquote-icon-4074790-512.png);
+    background-size: 40px;
+    background-repeat: no-repeat;
+    background-position: 12px 18px;
+}
+
+.post-content blockquote.wp-block-quote p {
+    font-size: 18px;
+    padding: 12px;
+    margin-bottom: 0;
+}
+
+.post-content blockquote.wp-block-quote cite {
+    margin-left: 20px;
+}
+
+.post-content blockquote.wp-block-quote cite::before {
+    content: "- ";
+}
+
+.post-card .ratio img {
+    height: 100%;
+    object-fit: cover;
+}
+
+.post-card .card-title a {
+    color: #000;
+    text-decoration: none;
+}
+
+.post-card a.btn {
+    width: max-content;
+    padding: 8px 30px;
+}
+
+.post-card a.badge {
+    display: inline-block;
+    width: max-content;
+}
