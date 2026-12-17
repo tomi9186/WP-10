@@ -116,3 +116,21 @@ Dokumentacija: https://developer.wordpress.org/themes/basics/template-tags/
 ?>
 
 <!-- Ovdje pišemo izgled stranice -->
+<div class="bg-light">
+	<div class="bg-primary">
+		<div class="container py-5">
+			<h1 class="text-white">
+				<?php the_title(); ?>
+			</h1>
+		</div>
+	</div>
+	<div class="container py-5">
+		<div class="row">
+			<div class="col-lg-9">
+				<div class="mb-4">
+					<?php the_content(); ?>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
